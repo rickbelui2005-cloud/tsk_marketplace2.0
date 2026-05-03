@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Secure Dashboard</title>
+    <style>
+        :root {
+            --bg-black: #050505;
+            --card-glass: rgba(255, 255, 255, 0.02);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --text-high: #f5f5f5;
+            --text-low: #777;
+            --accent: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-high);
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .bento-card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            padding: 45px 35px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        h2 {
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: var(--text-high);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            border-radius: 14px;
+            border: none;
+            background: var(--accent);
+            color: black;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.01);
+        }
+
+        .footer-nav {
+            margin-top: 35px;
+            font-size: 0.85rem;
+        }
+
+        .footer-nav a {
+            color: var(--text-low);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--text-high);
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="bento-card">
+        <h2>Sign In</h2>
+        
+        <form method="POST">
+            <div class="input-group">
+                <input name="username" placeholder="Username" required autocomplete="off">
+            </div>
+            <div class="input-group">
+                <input name="password" type="password" placeholder="Password" required>
+            </div>
+            <button type="submit">Access Dashboard</button>
+        </form>
+
+        <div class="footer-nav">
+            <a href="/register">New here? Initialise Account →</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

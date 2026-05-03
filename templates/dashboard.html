@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager | Operations</title>
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --card-glass: rgba(255, 255, 255, 0.02);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #f5f5f5;
+            --text-dim: #777;
+            --accent-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+            margin: 0;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        h2 {
+            font-weight: 300;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        /* Task Creation Form */
+        .create-task-card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            padding: 35px;
+            backdrop-filter: blur(15px);
+            margin-bottom: 60px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: var(--accent-white);
+            color: #000;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* Task Grid */
+        .task-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .task-card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 25px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .task-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        h3 {
+            font-weight: 400;
+            font-size: 1.2rem;
+            margin: 0 0 10px 0;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #bbb;
+            margin: 0 0 20px 0;
+        }
+
+        .status-badge {
+            font-family: monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Initialise Task</h2>
+    
+    <div class="create-task-card">
+        <form method="POST" action="/create_task">
+            <input name="title" placeholder="Assignment Title" required autocomplete="off">
+            <textarea name="description" placeholder="Brief description of the objective..."></textarea>
+            <button type="submit">Post Task</button>
+        </form>
+    </div>
+
+    <h2>Active Assignments</h2>
+
+    <div class="task-grid">
+        {% for task in tasks %}
+            <div class="task-card">
+                <h3>{{ task.title }}</h3>
+                <p>{{ task.description }}</p>
+                <span class="status-badge">Status: {{ task.status }}</span>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
